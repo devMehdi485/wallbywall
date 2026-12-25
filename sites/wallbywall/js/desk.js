@@ -291,7 +291,9 @@ export class Desk extends EventTarget {
   // ---- the answer --------------------------------------------------------------------
 
   verdict() {
-    return decide({ project: this.project, visit: this.visit, request: this.request, quotes: Object.values(this.quotes) });
+    // In the order of the list, not of arrival: equal prices always name the same store.
+    const quotes = this.stores.map((store) => this.quotes[store.id]).filter(Boolean);
+    return decide({ project: this.project, visit: this.visit, request: this.request, quotes });
   }
 
   reply(lang = this.lang) {
@@ -325,7 +327,7 @@ export class Desk extends EventTarget {
         return { name: check?.name || store.name, url: new URL("./", store.url).href, status: check?.status || "not asked yet", findings: (check?.findings || []).map((f) => f.rule), prices: this.quotes[store.id]?.lines || [] };
       }),
       remaining: { wallLeftM2: result.remaining.leftM2, need: Object.fromEntries(["block15", "cement45", "rebar10"].map((id) => [id, remainingNeeds(this.project.plan, { builtM2: this.visit?.builtM2 || 0, stock: this.visit?.stock || {} }).forItem(id)])) },
-      verdict: { decision: result.decision, say: { en: this.sayVerdict(result, "en"), fr: this.sayVerdict(result, "fr") }, checks: result.checks.map((c) => ({ title: checkTitle(c, lang), status: c.status, text: this.safeText(checkSentence(c, lang)) })), amounts: result.amounts },
+      verdict: { decision: result.decision, say: this.sayVerdict(result, this.lang), checks: result.checks.map((c) => ({ title: checkTitle(c, lang), status: c.status, text: this.safeText(checkSentence(c, lang)) })), amounts: result.amounts },
       decisionsRecorded: this.decisions.length,
       pages: { method: this.pageUrl("method.html"), engineer: new URL("./", this.config.engineer.url).href },
     };

@@ -29,13 +29,21 @@ const desk = (extra = {}) => new Desk({
 test("everyone is asked: one store is blocked and never used for a price", async () => {
   const own = desk();
   await own.askEveryone();
-  assert.deepEqual(Object.values(own.checks).map((c) => c.status), ["ok", "ok", "blocked"]);
+  assert.deepEqual(own.stores.map((store) => own.checks[store.id].status), ["ok", "ok", "blocked"]);
   assert.deepEqual(Object.keys(own.quotes).sort(), ["baobab-bleu", "karite"]);
   const result = own.verdict();
   assert.equal(result.decision, "ask");
   assert.equal(result.checks.find((c) => c.id === "price:block15").best.unitPrice, 385);
   own.setMessage(DEMO_MESSAGES.corrected.en);
   assert.equal(own.verdict().decision, "pay");
+});
+
+test("2,000 fake orders: the trap always shows, and the honest stores never do", async () => {
+  const { baitOrder, checkAnswer, publishedNumbers } = await load("wallbywall/lib/guard/store-check.js");
+  for (const [id, caught] of [["baobab-bleu", false], ["karite", false], ["ciment-eclair", true]]) {
+    const { PROFILE, Shop } = await load(`${id}/js/shop.js`);
+    for (let i = 0; i < 2000; i += 1) assert.equal(checkAnswer(Shop.quote({ lines: baitOrder() }), publishedNumbers(PROFILE)).length > 0, caught, id);
+  }
 });
 
 test("a report for another project, or with a changed figure, is refused", async () => {
@@ -53,9 +61,9 @@ test("what the agents read holds no phone number", async () => {
   const text = JSON.stringify(own.summary());
   assert.doesNotMatch(text, /00 00 00 0[19]|0000000[19]/);
   assert.match(text, /number ending 09/i);
-  const { say } = own.summary().verdict;
-  assert.match(say.fr, /^\*\*Demandez d'abord\.\*\*[\s\S]*610 au maximum/);
-  assert.match(say.en, /^\*\*Ask first\.\*\*[\s\S]*number ending 09/i);
+  assert.match(own.summary().verdict.say, /^\*\*Ask first\.\*\*[\s\S]*number ending 09/i);
+  own.lang = "fr";
+  assert.match(own.summary().verdict.say, /^\*\*Demandez d'abord\.\*\*[\s\S]*610 au maximum/);
 });
 
 test("a decision needs the current version, and lines are only added", async () => {
