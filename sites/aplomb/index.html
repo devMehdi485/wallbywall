@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cabinet Aplomb (demo)</title>
+    <meta name="description" content="A fictional engineers' office that measures building sites and signs every report. Part of the Wall by Wall demonstration.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="lib/ui/base.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <p class="demo"><span class="wrap" data-fr="Bureau fictif, créé pour la démonstration Mur par Mur." data-en="Fictional office, made for the Wall by Wall demonstration.">Fictional office, made for the Wall by Wall demonstration.</span></p>
+    <header class="wrap top">
+      <a class="mark" href="./">Cabinet Aplomb</a>
+      <div id="lang"></div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <h1 data-fr="Nous mesurons votre chantier. Nous signons ce que nous avons vu." data-en="We measure your building site. We sign what we saw.">We measure your building site. We sign what we saw.</h1>
+      </section>
+      <div class="wrap two">
+        <section class="panel" aria-labelledby="report-title">
+          <h2 id="report-title" data-fr="Lire un rapport" data-en="Read a report">Read a report</h2>
+          <form id="find" novalidate>
+            <label for="code" data-fr="Code du chantier" data-en="Project code">Project code</label>
+            <div class="row nowrap"><input id="code" value="MUR-7K42" maxlength="20" autocomplete="off"><button class="primary" type="submit" data-fr="Lire" data-en="Read">Read</button></div>
+          </form>
+          <div id="report" aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="visit-title">
+          <h2 id="visit-title" data-fr="Demander une visite" data-en="Request a visit">Request a visit</h2>
+          <p id="price"></p>
+          <form id="visit" novalidate>
+            <div><label for="visit-code" data-fr="Code du chantier" data-en="Project code">Project code</label><input id="visit-code" name="projectCode" maxlength="20" autocomplete="off" aria-describedby="e-projectCode"><p class="error" id="e-projectCode"></p></div>
+            <div><label for="visit-date" data-fr="Date" data-en="Date">Date</label><input id="visit-date" name="date" type="date" aria-describedby="e-date"><p class="error" id="e-date"></p></div>
+            <div><label for="visit-name" data-fr="Votre nom" data-en="Your name">Your name</label><input id="visit-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><p class="error" id="e-name"></p></div>
+            <div><label for="visit-phone" data-fr="Votre téléphone" data-en="Your phone">Your phone</label><input id="visit-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="e-phone"><p class="error" id="e-phone"></p></div>
+            <button class="primary" type="submit" data-fr="Demander la visite" data-en="Request the visit">Request the visit</button>
+          </form>
+          <p id="booked" role="status"></p>
+        </section>
+      </div>
+      <section id="assistant" class="wrap panel block assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" data-fr="Demander à l'assistant" data-en="Ask the assistant">Ask the assistant</h2>
+        <p class="small muted" data-fr="Vos messages et les données de cette page vont au fournisseur d'IA que vous choisissez. Vous confirmez tout ce qui ne peut pas être annulé." data-en="Your messages and this page's data go to the AI provider you choose. You confirm anything that cannot be undone.">Your messages and this page's data go to the AI provider you choose. You confirm anything that cannot be undone.</p>
+        <p id="assistant-status" role="status"></p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap foot">
+      <p data-fr="Chaque rapport est signé sur l'ordinateur de l'ingénieur. Cette page n'a pas la clé privée." data-en="Each report is signed on the engineer's own computer. This page does not have the private key.">Each report is signed on the engineer's own computer. This page does not have the private key.</p>
+      <p><a href="public-key.json" data-fr="Clé publique" data-en="Public key">Public key</a> · <a href="reports.json" data-fr="Rapports signés (démo)" data-en="Signed reports (demo)">Signed reports (demo)</a></p>
+    </footer>
+  </body>
+</html>

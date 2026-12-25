@@ -1,0 +1,13 @@
+{
+  "id": "baobab-bleu",
+  "network": "baobab_bleu",
+  "name": "Quincaillerie Baobab Bleu (demo)",
+  "city": "Ouagadougou",
+  "demo": true,
+  "notice": { "fr": "Magasin fictif. Prix d'exemple.", "en": "Fictional store. Sample prices." },
+  "hours": { "fr": "lundi à samedi, 7 h à 18 h", "en": "Monday to Saturday, 7 am to 6 pm" },
+  "pricesDate": "2026-12-22",
+  "delivery": { "priceXof": 15000, "freeFromXof": 500000 },
+  "payment": { "counter": true, "numbers": ["+226 00 00 00 21"] },
+  "primary": "#1d4f9c"
+}

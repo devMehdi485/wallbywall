@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wall by Wall · Mur par Mur</title>
+    <meta name="description" content="Paying for a house from far away? Check the blocks, the prices and the last visit before you send the money. In French and English.">
+    <meta name="theme-color" content="#e6eaea">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="lib/ui/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="lib/ui/base.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#message" data-t="skip">Go to the message</a>
+    <header class="wrap top">
+      <a class="mark" href="./" data-t="title">Wall by Wall</a>
+      <nav aria-label="Pages">
+        <a href="method.html" data-t="nav_method">The method</a>
+        <a href="#assistant" data-t="nav_chat">The assistant</a>
+        <a href="https://github.com/devMehdi485/wallbywall/tree/main/store-kit" data-t="nav_kit">For stores</a>
+      </nav>
+      <div id="lang"></div>
+    </header>
+
+    <main>
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title" data-t="hero">Count the blocks before you send the money</h1>
+          <p data-t="lead">Paying for a house from far away? Paste the message you received. The site compares it with what an engineer measured and with store prices.</p>
+        </div>
+        <figure class="picture" id="picture" role="img" aria-label="">
+          <div class="yard">
+            <div class="part" data-part="wall"><div class="drawing" id="d-wall"></div></div>
+            <div class="part" data-part="pallet" hidden><div class="drawing" id="d-pallet"></div></div>
+            <div class="part" data-part="pile" hidden><div class="drawing" id="d-pile"></div></div>
+          </div>
+          <figcaption>
+            <ul class="legend" id="legend"></ul>
+            <p class="small muted"><span data-t="scale">1 rectangle = 1 block</span><span id="demo-tag"> · <span data-t="demo_tag">Example: the people, stores and engineer are invented</span></span></p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="wrap desk">
+        <div class="desk-left">
+          <section class="panel" aria-labelledby="s1">
+            <h2 id="s1" data-t="s1">The message you received</h2>
+            <label for="message" data-t="message_label">Paste it as it is, in French or English</label>
+            <textarea id="message" rows="7" maxlength="4000"></textarea>
+            <div class="row samples" id="samples">
+              <button type="button" id="sample-first" data-t="sample_first">Example: Issa's request</button>
+              <button type="button" id="sample-second" data-t="sample_second">Example: his corrected reply</button>
+            </div>
+            <div id="read" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="s2">
+            <h2 id="s2" data-t="s2">The checks</h2>
+            <div class="row">
+              <button type="button" class="primary" id="ask-all" data-t="ask_all">Ask the engineer and the stores</button>
+              <span class="small muted" data-t="no_key">No account and no AI key needed.</span>
+            </div>
+            <ul class="sources" id="sources" aria-live="polite"></ul>
+            <details class="add-store">
+              <summary data-t="add_store">Add a store</summary>
+              <form id="add-store" novalidate>
+                <label for="store-url" data-t="add_store_label">Address of the store's site</label>
+                <div class="row nowrap"><input id="store-url" type="url" inputmode="url" placeholder="https://"><button type="submit" data-t="add">Add</button></div>
+                <p class="error" id="store-error" role="alert"></p>
+              </form>
+            </details>
+          </section>
+        </div>
+
+        <section class="panel answer" aria-labelledby="s3" id="answer">
+          <h2 id="s3" class="answer-label" data-t="s3">The answer</h2>
+          <div aria-live="polite">
+            <p class="verdict" id="verdict"></p>
+            <p id="verdict-text"></p>
+          </div>
+          <dl class="amounts" id="amounts"></dl>
+          <ul class="checks" id="checks"></ul>
+
+          <div id="reply-box">
+            <h3><span data-t="reply_title">Your message to</span> <span id="reply-name"></span></h3>
+            <pre class="reply" id="reply"></pre>
+            <div class="row">
+              <button type="button" id="copy" data-t="copy">Copy</button>
+              <a class="button" id="whatsapp" target="_blank" rel="noopener" data-t="whatsapp">Open WhatsApp</a>
+              <button type="button" id="chalk" data-t="chalk">Add a photo with a chalk code</button>
+            </div>
+            <p class="small muted" id="chalk-why" data-t="chalk_why" hidden></p>
+            <p class="small muted" data-t="reply_note">Nothing is sent from here.</p>
+          </div>
+
+          <div id="decide">
+            <h3 data-t="decide_title">What do you decide?</h3>
+            <div class="row">
+              <button type="button" data-decision="pay" data-t="d_pay">I pay</button>
+              <button type="button" data-decision="ask" data-t="d_ask">I ask first</button>
+              <button type="button" data-decision="wait" data-t="d_wait">I wait for the visit</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="wrap panel block" aria-labelledby="log-title">
+        <h2 id="log-title" data-t="log">The log</h2>
+        <div id="log"></div>
+      </section>
+
+      <details class="wrap panel block" id="site">
+        <summary><h2 data-t="site">The building site</h2></summary>
+        <p class="muted" data-t="site_intro">The walls, the transfers already made and the last visit.</p>
+        <div class="row"><button type="button" id="own" data-t="own">Start with my own house</button><button type="button" id="back-demo" data-t="back_demo">Back to the example</button></div>
+        <div class="site-grid">
+          <form id="plan" novalidate>
+            <h3 data-t="walls">The walls</h3>
+            <div class="fields">
+              <div><label for="p-lengthM" data-t="f_length">Length (m)</label><input id="p-lengthM" name="lengthM" type="number" min="1" max="200" step="0.1" inputmode="decimal"></div>
+              <div><label for="p-widthM" data-t="f_width">Width (m)</label><input id="p-widthM" name="widthM" type="number" min="1" max="200" step="0.1" inputmode="decimal"></div>
+              <div><label for="p-innerWallsM" data-t="f_inner">Inner walls (m)</label><input id="p-innerWallsM" name="innerWallsM" type="number" min="0" max="1000" step="0.1" inputmode="decimal"></div>
+              <div><label for="p-heightM" data-t="f_height">Height (m)</label><input id="p-heightM" name="heightM" type="number" min="0.5" max="12" step="0.1" inputmode="decimal"></div>
+              <div><label for="p-openingsM2" data-t="f_openings">Doors and windows (m²)</label><input id="p-openingsM2" name="openingsM2" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></div>
+            </div>
+            <p id="plan-total" class="small"></p>
+            <p class="error" id="plan-error" role="alert"></p>
+            <div class="fields">
+              <div><label for="c-name" data-t="f_contact">Person on site</label><input id="c-name" autocomplete="off" maxlength="60"></div>
+              <div><label for="c-payee" data-t="f_payee">Their usual payment number</label><input id="c-payee" type="tel" autocomplete="off" maxlength="30"></div>
+              <div><label for="c-code" data-t="f_code">The engineer's visit code</label><input id="c-code" autocomplete="off" maxlength="20"></div>
+            </div>
+          </form>
+          <div>
+            <h3 data-t="transfers">The transfers already made</h3>
+            <div class="scroll" id="transfers"></div>
+            <form id="add-transfer" class="fields" novalidate>
+              <div><label for="t-date" data-t="t_date">Date</label><input id="t-date" type="date"></div>
+              <div><label for="t-amount" data-t="t_amount">Amount (CFA)</label><input id="t-amount" type="number" min="0" inputmode="numeric"></div>
+              <div><label for="t-blocks" data-t="t_blocks">Blocks bought</label><input id="t-blocks" type="number" min="0" inputmode="numeric"></div>
+              <div class="end"><button type="submit" data-t="t_add">Add the transfer</button></div>
+              <p class="error wide" id="transfer-error" role="alert"></p>
+            </form>
+            <h3 data-t="typed_visit">A visit without the engineer</h3>
+            <p class="small muted" data-t="typed_note">Did someone you trust measure it? Note it here.</p>
+            <form id="typed-visit" class="fields" novalidate>
+              <div><label for="v-date" data-t="t_date">Date</label><input id="v-date" type="date"></div>
+              <div><label for="v-built" data-t="v_built">Wall built (m²)</label><input id="v-built" type="number" min="0" step="0.1" inputmode="decimal"></div>
+              <div><label for="v-blocks" data-t="v_blocks">Blocks on site</label><input id="v-blocks" type="number" min="0" inputmode="numeric"></div>
+              <div><label for="v-cement" data-t="v_cement">Cement bags on site</label><input id="v-cement" type="number" min="0" inputmode="numeric"></div>
+              <div class="end"><button type="submit" data-t="v_save">Note the visit</button></div>
+              <p class="error wide" id="visit-error" role="alert"></p>
+            </form>
+          </div>
+        </div>
+      </details>
+
+      <section id="assistant" class="wrap panel block assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" data-t="chat">Ask the assistant</h2>
+        <p data-t="chat_intro">It reads this page, asks the other sites when you agree, and explains the answer.</p>
+        <p class="small muted" data-t="chat_note">Your messages and this page's data go to the AI provider you choose.</p>
+        <p id="assistant-status" role="status"></p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p data-t="foot_1">An estimate, not a plan.</p>
+      <p data-t="foot_2">The cement ceiling price comes from Burkina Faso's decree.</p>
+      <p><a href="https://github.com/devMehdi485/wallbywall" data-t="foot_code">Open source, Apache 2.0 licence</a></p>
+    </footer>
+  </body>
+</html>

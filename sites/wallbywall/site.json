@@ -1,0 +1,11 @@
+{
+  "id": "wallbywall",
+  "brand": "Wall by Wall / Mur par Mur",
+  "network": "wall_by_wall",
+  "frontMan": "wall_by_wall",
+  "description": "Paste a request for building money. The assistant checks the quantities, the prices and the last visit before you pay.",
+  "tags": ["agentified-website", "construction", "remittances"],
+  "primary": "#2450d8",
+  "agentTools": ["get_desk", "check_message", "check_lines", "estimate_materials", "draft_reply", "record_decision"],
+  "peers": ["aplomb", "baobab-bleu", "karite", "ciment-eclair"]
+}

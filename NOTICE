@@ -1,0 +1,14 @@
+Wall by Wall / Mur par Mur
+Copyright 2026 TIDJANI Mehdi Mastour Djide
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product uses the browser runtime, build script and conformance check of
+https://github.com/cognizant-ai-labs/agentic-web (Apache License 2.0), downloaded
+unchanged at the commit named in config/upstream.lock.json. Three files are adapted
+from its site templates: shared/ui/assistant.js, shared/ui/confirm-window.js and the
+#agent-app part of shared/ui/base.css.
+
+Fonts, under the SIL Open Font License 1.1 (texts in shared/ui/fonts):
+- Big Shoulders Stencil, Copyright 2019 The Big Shoulders Project Authors
+- Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors

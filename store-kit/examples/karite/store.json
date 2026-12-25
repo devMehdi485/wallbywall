@@ -1,0 +1,13 @@
+{
+  "id": "karite",
+  "network": "depot_karite",
+  "name": "Dépôt Karité (demo)",
+  "city": "Ouagadougou",
+  "demo": true,
+  "notice": { "fr": "Magasin fictif. Prix d'exemple.", "en": "Fictional store. Sample prices." },
+  "hours": { "fr": "lundi à samedi, 7 h 30 à 17 h 30", "en": "Monday to Saturday, 7:30 am to 5:30 pm" },
+  "pricesDate": "2026-12-20",
+  "delivery": { "priceXof": 10000, "freeFromXof": 400000 },
+  "payment": { "counter": true, "numbers": ["+226 00 00 00 31"] },
+  "primary": "#6a4a12"
+}

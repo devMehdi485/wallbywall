@@ -1,0 +1,8 @@
+:root { --accent: #0f5f56; }
+.demo { background: var(--ink); color: #fff; padding-block: 0.5rem; } .demo span { display: block; }
+.hero { padding-block: 1.5rem 2.5rem; } .hero h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.4rem); max-width: 20ch; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.two h2 { margin-bottom: 1rem; } .nowrap { flex-wrap: nowrap; } #visit { display: grid; gap: 0.3rem; margin-top: 1rem; } #visit button { justify-self: start; }
+#report dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.25rem; margin-top: 1.25rem; } #report dt { color: var(--muted); } #report dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+#report .note { margin-top: 1rem; } .signed { color: var(--ok); font-weight: 700; margin-top: 1rem; } .block { margin-top: 1.25rem; }
+@media (max-width: 52rem) { .two { grid-template-columns: minmax(0, 1fr); } }

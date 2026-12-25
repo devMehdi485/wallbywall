@@ -1,0 +1,8 @@
+:root { --accent: {{primary}}; }
+.demo { background: var(--ink); color: #fff; padding: 0.5rem 1rem; text-align: center; }
+.hero { padding-block: 1.25rem 2rem; display: grid; gap: 0.75rem; } .hero h1 { font-size: clamp(2.4rem, 1.6rem + 3.6vw, 4.4rem); }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.two h2 { margin-bottom: 1rem; } td { vertical-align: middle; } td input { width: 6.5rem; text-align: right; } .scroll { padding: 4px; margin: -4px; }
+#quote ul { list-style: none; padding: 0; } #quote li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.4rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#quote li.total { font-weight: 700; font-size: 1.25rem; border-bottom: 0; } #quote .short { color: var(--laterite); } #quote > * + * { margin-top: 0.8rem; } .block { margin-top: 1.25rem; }
+@media (max-width: 52rem) { .two { grid-template-columns: minmax(0, 1fr); } }

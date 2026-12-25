@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{name}}, {{city}}</title>
+    <meta name="description" content="Building materials at {{name}}, {{city}}. Prices, stock and reservations.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="lib/ui/base.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <p class="demo" id="notice"></p>
+    <header class="wrap top">
+      <a class="mark" href="./">{{name}}</a>
+      <div id="lang"></div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <h1 data-fr="Prix et stock du jour" data-en="Today's prices and stock">Today's prices and stock</h1>
+        <p id="facts"></p>
+      </section>
+      <div class="wrap two">
+        <section class="panel" aria-labelledby="catalogue-title">
+          <h2 id="catalogue-title" data-fr="Les matériaux" data-en="The materials">The materials</h2>
+          <form id="order" novalidate><div class="scroll"><table id="catalogue"></table></div></form>
+        </section>
+        <section class="panel" aria-labelledby="quote-title">
+          <h2 id="quote-title" data-fr="Votre devis" data-en="Your quote">Your quote</h2>
+          <div id="quote" aria-live="polite"></div>
+        </section>
+      </div>
+      <section id="assistant" class="wrap panel block assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading" data-fr="Demander à l'assistant" data-en="Ask the assistant">Ask the assistant</h2>
+        <p class="small muted" data-fr="Vos messages et les données de cette page vont au fournisseur d'IA que vous choisissez. Vous confirmez tout ce qui ne peut pas être annulé." data-en="Your messages and this page's data go to the AI provider you choose. You confirm anything that cannot be undone.">Your messages and this page's data go to the AI provider you choose. You confirm anything that cannot be undone.</p>
+        <p id="assistant-status" role="status"></p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap foot">
+      <p id="payment"></p>
+      <p><a href="store.json" data-fr="Informations publiées pour les autres sites" data-en="Details published for other sites">Details published for other sites</a> · <a href="https://github.com/devMehdi485/wallbywall/tree/main/store-kit" data-fr="Créer le site de mon magasin" data-en="Make my store's site">Make my store's site</a></p>
+    </footer>
+  </body>
+</html>

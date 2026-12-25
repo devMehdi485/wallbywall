@@ -1,0 +1,11 @@
+{
+  "id": "aplomb",
+  "brand": "Cabinet Aplomb (demo)",
+  "network": "aplomb_visits",
+  "frontMan": "visit_office",
+  "description": "Ask what the engineer measured on a building site, or ask for a new visit.",
+  "tags": ["agentified-website", "construction", "engineer"],
+  "primary": "#0f5f56",
+  "agentTools": ["get_visit_report", "get_office_facts", "request_visit"],
+  "peers": []
+}

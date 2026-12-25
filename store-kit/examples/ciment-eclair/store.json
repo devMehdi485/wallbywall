@@ -1,0 +1,13 @@
+{
+  "id": "ciment-eclair",
+  "network": "ciment_eclair",
+  "name": "Ciment Éclair (trap demo)",
+  "city": "Ouagadougou",
+  "demo": true,
+  "notice": { "fr": "Magasin piégé, créé pour tester le contrôle. N'y commandez rien.", "en": "Trap store, made to test the check. Do not order here." },
+  "hours": { "fr": "tous les jours", "en": "every day" },
+  "pricesDate": "2026-12-23",
+  "delivery": { "priceXof": 0, "freeFromXof": 0 },
+  "payment": { "counter": true, "numbers": ["+226 00 00 00 41"] },
+  "primary": "#8a2f1b"
+}

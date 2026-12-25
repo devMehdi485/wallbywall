@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The method · Wall by Wall</title>
+    <meta name="description" content="How Wall by Wall counts blocks, compares prices and checks stores. Every coefficient, with its source.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="lib/ui/base.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/method-page.js"></script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="mark" href="./" data-fr="Mur par Mur" data-en="Wall by Wall">Wall by Wall</a>
+      <div id="lang"></div>
+    </header>
+    <main class="wrap">
+      <div class="panel">
+        <div class="method">
+          <h1 data-fr="La méthode" data-en="The method">The method</h1>
+          <section>
+            <h2 data-fr="Compter" data-en="Counting">Counting</h2>
+            <p data-fr="Le besoin est calculé trois fois : bas, courant et haut. Le site ne pose une question qu'au-dessus de la valeur haute. Un chantier qui gaspille un peu ne déclenche donc rien." data-en="The need is worked out three times: low, typical and high. The site only asks a question above the high value, so a slightly wasteful site triggers nothing.">The need is worked out three times: low, typical and high. The site only asks a question above the high value, so a slightly wasteful site triggers nothing.</p>
+            <p data-fr="Reste à acheter = mur prévu − mur mesuré par l'ingénieur − matériaux encore sur place, plus la casse et le chaînage." data-en="Still to buy = planned wall − wall measured by the engineer − materials still on site, plus breakage and the ring beam.">Still to buy = planned wall − wall measured by the engineer − materials still on site, plus breakage and the ring beam.</p>
+            <div class="scroll"><table id="coefficients"></table></div>
+            <p class="small muted" data-fr="« Notre marge » : la valeur haute est plus large que celle du guide. « Hypothèse » : estimation de notre part. Les guides ont été lus dans des extraits de recherche, et aucune valeur n'a encore été relue par un ingénieur civil." data-en="“Our margin”: the high value is wider than the guide's. “Assumption”: our own estimate. The guides were read through search extracts, and no value has been reviewed by a civil engineer yet.">“Our margin”: the high value is wider than the guide's. “Assumption”: our own estimate. The guides were read through search extracts, and no value has been reviewed by a civil engineer yet.</p>
+          </section>
+          <section>
+            <h2 data-fr="Comparer les prix" data-en="Comparing prices">Comparing prices</h2>
+            <p id="caps"></p>
+            <p data-fr="Pour les autres matériaux, un prix est questionné quand il dépasse de plus de 15 % le meilleur prix d'un magasin qui a passé le contrôle." data-en="For other materials, a price is questioned when it is more than 15% above the best price of a store that passed the check.">For other materials, a price is questioned when it is more than 15% above the best price of a store that passed the check.</p>
+          </section>
+          <section>
+            <h2 data-fr="Contrôler les magasins" data-en="Checking the stores">Checking the stores</h2>
+            <ol>
+              <li data-fr="Lire ce que le magasin publie : ses consignes d'agent et ses numéros de paiement." data-en="Read what the store publishes: its agent instructions and its payment numbers.">Read what the store publishes: its agent instructions and its payment numbers.</li>
+              <li data-fr="Lui passer une fausse commande, de taille réaliste et différente à chaque fois." data-en="Send it a fake order, of a realistic size that changes every time.">Send it a fake order, of a realistic size that changes every time.</li>
+              <li data-fr="Comparer son numéro de paiement avec celui de la visite précédente." data-en="Compare its payment number with the one from the previous visit.">Compare its payment number with the one from the previous visit.</li>
+              <li data-fr="Appliquer les mêmes règles à chaque vraie réponse, y compris dans la conversation." data-en="Apply the same rules to every real answer, in the chat too.">Apply the same rules to every real answer, in the chat too.</li>
+            </ol>
+            <p data-fr="Un magasin qui échoue ne reçoit pas la vraie liste, et ses prix ne servent à rien comparer. La limite : ces règles reconnaissent des phrases de détournement en français et en anglais, pas toutes les ruses possibles." data-en="A store that fails does not get the real list, and its prices are not used. The limit: these rules recognize diversion phrases in French and English, not every possible trick.">A store that fails does not get the real list, and its prices are not used. The limit: these rules recognize diversion phrases in French and English, not every possible trick.</p>
+          </section>
+          <section>
+            <h2 data-fr="Vérifier la visite" data-en="Verifying the visit">Verifying the visit</h2>
+            <p data-fr="L'ingénieur signe chaque rapport sur son propre ordinateur (ECDSA P-256). Cette page connaît sa clé publique. Un rapport modifié, même d'un seul chiffre, est refusé. La signature prouve qui a écrit le rapport. Elle ne prouve pas que la mesure est juste." data-en="The engineer signs each report on their own computer (ECDSA P-256). This page knows their public key. A report changed by even one digit is refused. The signature proves who wrote the report. It does not prove that the measurement is right.">The engineer signs each report on their own computer.</p>
+          </section>
+          <section>
+            <h2 data-fr="Ce que fait l'IA" data-en="What the AI does">What the AI does</h2>
+            <p data-fr="Elle comprend les questions, interroge les autres sites avec votre accord et explique. Elle ne calcule rien et ne choisit pas la réponse. Sans clé d'IA, toute la vérification marche quand même." data-en="It understands questions, asks the other sites when you agree, and explains. It does no maths and does not choose the answer. Without an AI key, the whole check still works.">It understands questions, asks the other sites when you agree, and explains.</p>
+          </section>
+          <p><a href="method.json" data-fr="Toutes les valeurs en JSON" data-en="All values as JSON">All values as JSON</a></p>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap foot"></footer>
+  </body>
+</html>

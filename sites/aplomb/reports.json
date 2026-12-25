@@ -1,0 +1,41 @@
+{
+  "algorithm": "ECDSA P-256 SHA-256 over the report as JSON with sorted keys",
+  "reports": [
+    {
+      "report": {
+        "projectCode": "MUR-7K42",
+        "date": "2026-10-21",
+        "engineer": "S. Ouattara (fictional)",
+        "builtM2": 0,
+        "ringBeamDone": false,
+        "stock": {
+          "block": 0,
+          "cement": 4
+        },
+        "note": {
+          "en": "Foundations and ground beam finished. No wall yet.",
+          "fr": "Fondations et longrine terminées. Aucun mur pour l'instant."
+        }
+      },
+      "signature": "uvUQ3UbGwWndAt16K7RekxO8/8Erqdk+GD10HDxrktV2IyNRvo63FdkkxsvqUaAsH15txepmu8yCcTV6QwBDjw=="
+    },
+    {
+      "report": {
+        "projectCode": "MUR-7K42",
+        "date": "2026-12-19",
+        "engineer": "S. Ouattara (fictional)",
+        "builtM2": 60,
+        "ringBeamDone": false,
+        "stock": {
+          "block": 380,
+          "cement": 6
+        },
+        "note": {
+          "en": "60 m² of wall up. 380 whole blocks and 6 bags of cement on site. Broken blocks piled behind the house.",
+          "fr": "60 m² de mur montés. 380 parpaings entiers et 6 sacs de ciment sur place. Blocs cassés en tas derrière la maison."
+        }
+      },
+      "signature": "TWjg+Dd3z0f+mgLBqgixPJqDD+EGb8SArDFPmL51QkpGGQLelRlZCMXd5IUiFdYFWLuFl76NEJoE2w9M/nMkuw=="
+    }
+  ]
+}

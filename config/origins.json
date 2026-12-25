@@ -1,0 +1,16 @@
+{
+  "local": {
+    "wallbywall": "http://127.0.0.1:8401",
+    "aplomb": "http://127.0.0.1:8402",
+    "baobab-bleu": "http://127.0.0.1:8403",
+    "karite": "http://127.0.0.1:8404",
+    "ciment-eclair": "http://127.0.0.1:8405"
+  },
+  "production": {
+    "wallbywall": "https://wallbywall.pages.dev",
+    "aplomb": "https://wallbywall-aplomb.pages.dev",
+    "baobab-bleu": "https://wallbywall-baobab.pages.dev",
+    "karite": "https://wallbywall-karite.pages.dev",
+    "ciment-eclair": "https://wallbywall-eclair.pages.dev"
+  }
+}
