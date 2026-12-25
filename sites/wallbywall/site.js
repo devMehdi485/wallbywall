@@ -7,7 +7,7 @@ import { PartnerGate } from "./lib/guard/partner-gate.js";
 const { desk } = App;
 
 /** The verdict after a partner answered: an agent that read the desk earlier holds an old one. */
-const updated = () => `[Added by this page's code, not by the partner] The desk is updated. This replaces any verdict read before. verdict.say is now:\n${desk.summary().verdict.say}`;
+const updated = () => `[Added by this page's code, not by the partner] The desk is updated. This verdict replaces any verdict read before. Its exact words:\n${desk.summary().verdict.say}`;
 
 const gate = new PartnerGate({
   before: async (url) => {
