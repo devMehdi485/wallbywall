@@ -12,11 +12,11 @@ const reserveWindow = (args, quote) => (lang) => ({
   brand: PROFILE.name,
   title: lang === "fr" ? "Réserver ces matériaux ?" : "Hold these materials?",
   privacy: lang === "fr" ? "Nous les gardons trois jours. Rien n'est payé ici." : "We keep them for three days. Nothing is paid here.",
-  lines: [...quote.lines.map((l) => `${formatNumber(l.quantity, lang)} ${itemName(l.item, lang, l.quantity)}, ${formatXof(l.lineTotal, lang)}`), `${lang === "fr" ? "Livraison" : "Delivery"} : ${formatXof(quote.delivery, lang)}`, `Total : ${formatXof(quote.total, lang)}`],
+  lines: [...quote.lines.map((l) => `${formatNumber(l.quantity, lang)} ${itemName(l.item, lang, l.quantity)}, ${formatXof(l.lineTotal, lang)}`), `${lang === "fr" ? "Livraison :" : "Delivery:"} ${formatXof(quote.delivery, lang)}`, `${lang === "fr" ? "Total :" : "Total:"} ${formatXof(quote.total, lang)}`],
   confirm: lang === "fr" ? "Réserver" : "Hold them",
   run: () => {
     const result = Shop.reserve(args);
-    return { shown: [`${lang === "fr" ? "Référence" : "Reference"} : ${result.reference}`], result };
+    return { shown: [`${lang === "fr" ? "Référence :" : "Reference:"} ${result.reference}`], result };
   },
 });
 

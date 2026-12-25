@@ -23,7 +23,7 @@ const visitWindow = (request) => (lang) => ({
   errors: Office.contactErrors,
   run: (contact) => {
     const booking = Office.book(request, contact);
-    return { shown: [`${lang === "fr" ? "Référence" : "Reference"} : ${booking.reference}`], result: { ok: true, ...booking, note: "Requested. The visitor typed their contact details in this site's window." } };
+    return { shown: [`${lang === "fr" ? "Référence :" : "Reference:"} ${booking.reference}`], result: { ok: true, ...booking, note: "Requested. The visitor typed their contact details in this site's window." } };
   },
 });
 

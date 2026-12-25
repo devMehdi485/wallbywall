@@ -208,6 +208,26 @@ const TESTS = {
     await context.close();
   },
 
+  async "materials are held in the store's own window, and No holds nothing"() {
+    const lines = [{ item: "block15", quantity: 600 }];
+    const { context, page } = await open(EN, undefined, (ctx) => useScriptedModel(ctx, ({ tools, step, results }) => {
+      if (tools.includes("depot_karite")) return step ? `FINAL ${results[0]}` : ["depot_karite", { request: "Hold 600 block15" }];
+      return step ? (results[0].match(/KAR-[0-9A-F]{6}/)?.[0] || "Nothing held.") : ["website_reserve_materials", { lines }];
+    }));
+    const host = new URL(origins.karite).host;
+    for (const [button, expected] of [["button:not(.primary)", /FINAL[\s\S]*Nothing held/], ["button.primary", /FINAL[\s\S]*KAR-[0-9A-F]{6}/]]) {
+      await page.getByRole("button", { name: "New chat" }).click();
+      await say(page, "Hold 600 blocks at Karité");
+      await allow(page, host);
+      const [popup] = await Promise.all([context.waitForEvent("page"), page.locator(".ns-action-window").getByRole("button").first().click()]);
+      await popup.waitForSelector(".window-main form");
+      assert.match((await popup.innerText(".window-main")).replace(/\s/g, " "), /241,000/);
+      await popup.click(`.window-main ${button}`);
+      await page.waitForFunction((source) => new RegExp(source).test(document.querySelector("#ns-msgs").textContent), expected.source, { timeout: 15000 });
+    }
+    await context.close();
+  },
+
   async "the engineer's and the stores' own pages"() {
     const office = await open(FR, `${origins.aplomb}/`);
     await office.page.click("#find button");
