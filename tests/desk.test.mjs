@@ -62,6 +62,7 @@ test("what the agents read holds no phone number", async () => {
   assert.doesNotMatch(text, /00 00 00 0[19]|0000000[19]/);
   assert.match(text, /number ending 09/i);
   assert.match(own.summary().verdict.say, /^\*\*Ask first\.\*\*[\s\S]*number ending 09/i);
+  assert.equal(own.summary().remaining.needAtMost.block15, 610, "the agents and the verdict use the same limit");
   own.lang = "fr";
   assert.match(own.summary().verdict.say, /^\*\*Demandez d'abord\.\*\*[\s\S]*610 au maximum/);
 });

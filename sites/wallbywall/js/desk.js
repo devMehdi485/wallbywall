@@ -326,7 +326,8 @@ export class Desk extends EventTarget {
         const check = this.checks[store.id];
         return { name: check?.name || store.name, url: new URL("./", store.url).href, status: check?.status || "not asked yet", findings: (check?.findings || []).map((f) => f.rule), prices: this.quotes[store.id]?.lines || [] };
       }),
-      remaining: { wallLeftM2: result.remaining.leftM2, need: Object.fromEntries(["block15", "cement45", "rebar10"].map((id) => [id, remainingNeeds(this.project.plan, { builtM2: this.visit?.builtM2 || 0, stock: this.visit?.stock || {} }).forItem(id)])) },
+      // Only the highest need: it is the one the verdict uses, and a model given three compares with the wrong one.
+      remaining: { wallLeftM2: result.remaining.leftM2, needAtMost: Object.fromEntries(["block15", "cement45", "rebar10"].map((id) => [id, remainingNeeds(this.project.plan, { builtM2: this.visit?.builtM2 || 0, stock: this.visit?.stock || {} }).forItem(id).high])) },
       verdict: { decision: result.decision, say: this.sayVerdict(result, this.lang), checks: result.checks.map((c) => ({ title: checkTitle(c, lang), status: c.status, text: this.safeText(checkSentence(c, lang)) })), amounts: result.amounts },
       decisionsRecorded: this.decisions.length,
       pages: { method: this.pageUrl("method.html"), engineer: new URL("./", this.config.engineer.url).href },

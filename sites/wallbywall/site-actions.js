@@ -1,4 +1,5 @@
 // What the agents may do on this page. Each action calls the same desk as the buttons.
+import { parseMessage } from "./lib/core/message-parser.js";
 import { ITEM_IDS } from "./lib/core/method.js";
 import { App } from "./js/app.js";
 
@@ -28,12 +29,13 @@ export function registerActions(actions) {
   });
   actions.register({
     name: "check_message",
-    description: "Put a money request on the desk and check it. Pass the message exactly as received, in French or English. Code reads the quantities and prices and gives the verdict: pay, ask or wait. Replaces the message on the desk. If the result says nothing was read, use check_lines.",
+    description: "Put a new money request on the desk and check it. Use it only when the visitor pastes a message they received, never with the visitor's own question: the request already on the desk is in get_desk. Pass the message exactly as received, in French or English. Code reads the quantities and prices and gives the verdict: pay, ask or wait. Replaces the message on the desk. If the result says nothing was read, use check_lines.",
     effect: "write",
     inputSchema: { type: "object", additionalProperties: false, required: ["message"], properties: { message: { type: "string", minLength: 3, maxLength: 4000 } } },
     execute: ({ message }) => {
+      // A question passed here by mistake must not wipe the request on the desk.
+      if (parseMessage(message).unread) return { ok: false, field: "message", reason: "No material and quantity could be read in this text, so the desk is unchanged. If it is the visitor's own question, answer it from get_desk. If it is a request, use check_lines with the lines you understand." };
       const request = App.desk.setMessage(message);
-      if (request.unread) return { ok: false, field: "message", reason: "No material and quantity could be read in this message. Use check_lines with the lines you understand, or ask the visitor." };
       return { ...answer(), read: request.lines, statedTotalXof: request.statedTotal, announcesNewNumber: request.saysNewNumber, pressesForSpeed: request.hurry };
     },
   });

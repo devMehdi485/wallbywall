@@ -185,6 +185,17 @@ const TESTS = {
     await context.close();
   },
 
+  async "the assistant: a question never wipes the request on the desk"() {
+    const { context, page } = await open(EN, undefined, (ctx) => useScriptedModel(ctx, ({ step, results }) => (step ? `FINAL ${results[0]}` : ["website_check_message", { message: "Is this request fair?" }])));
+    const before = await page.inputValue("#message");
+    await say(page, "Is this request fair?");
+    await page.waitForFunction(() => document.querySelector("#ns-msgs").textContent.includes("FINAL"));
+    assert.match(await last(page).innerText(), /the desk is unchanged/);
+    assert.equal(await page.inputValue("#message"), before);
+    assert.equal(await page.textContent("#verdict"), "Wait for a visit");
+    await context.close();
+  },
+
   async "a visit is requested in the engineer's own window"() {
     const day = new Date(Date.now() + 9 * 86400000);
     if (day.getUTCDay() === 0) day.setUTCDate(day.getUTCDate() + 1);
