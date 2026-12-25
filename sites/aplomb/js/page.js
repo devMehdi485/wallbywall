@@ -32,7 +32,7 @@ export class App {
     const { report, signature } = answer.sly_data.visit_report;
     const valid = await verifyReport(report, signature, key);
     const list = el("dl");
-    const rows = [[fr ? "Visite du" : "Visit of", formatDate(answer.date, App.lang)], [fr ? "Mur monté" : "Wall built", `${formatNumber(answer.wallM2, App.lang)} m²`], [fr ? "Parpaings sur place" : "Blocks on site", formatNumber(answer.blocksOnSite, App.lang)], [fr ? "Sacs de ciment sur place" : "Cement bags on site", formatNumber(answer.cementBagsOnSite, App.lang)], [fr ? "Chaînage coulé" : "Ring beam poured", answer.ringBeamDone ? (fr ? "oui" : "yes") : (fr ? "non" : "no")], [fr ? "Ingénieur" : "Engineer", answer.engineer]];
+    const rows = [[fr ? "Visite du" : "Visit of", formatDate(answer.date, App.lang)], [fr ? "Mur monté" : "Wall built", `${formatNumber(answer.wallM2, App.lang)} m²`], [fr ? "Parpaings sur place" : "Blocks on site", formatNumber(answer.blocksOnSite, App.lang)], [fr ? "Sacs de ciment sur place" : "Cement bags on site", formatNumber(answer.cementBagsOnSite, App.lang)], [fr ? "Chaînage coulé" : "Ring beam poured", answer.ringBeamDone ? (fr ? "oui" : "yes") : (fr ? "non" : "no")], [fr ? "Ingénieur" : "Engineer", fr ? answer.engineer.replace("(fictional)", "(fictif)") : answer.engineer]];
     for (const [term, value] of rows) list.append(el("dt", term), el("dd", value));
     $("report").replaceChildren(list, el("p", answer.note[App.lang], "note"), el("p", valid ? (fr ? "Signature vérifiée." : "Signature verified.") : (fr ? "Signature incorrecte." : "Wrong signature."), valid ? "signed" : "error"));
   }

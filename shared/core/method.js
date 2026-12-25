@@ -113,3 +113,6 @@ export function itemName(id, lang = "en", quantity = 2) {
   if (!item) return id;
   return quantity === 1 ? item[`${lang}One`] : item[lang];
 }
+
+/** The printed name of each item in a result, so a model never guesses what "cement45" means. */
+export const namesOf = (ids) => Object.fromEntries(ids.filter((id) => ITEMS[id]).map((id) => [id, { en: ITEMS[id].en, fr: ITEMS[id].fr }]));

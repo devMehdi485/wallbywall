@@ -54,7 +54,7 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 0.75rem; }
 .scroll { overflow-x: auto; }
 dialog { border: 0; border-radius: 4px; padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.75rem); width: min(100% - 2rem, 38rem); max-height: 88vh; overflow: auto; color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: rgb(21 35 43 / 0.62); }
-dialog h2 { margin-bottom: 0.75rem; }
+dialog h2, #assistant-heading { margin-bottom: 0.75rem; }
 dialog dl { display: grid; grid-template-columns: fit-content(45%) 1fr; gap: 0.3rem 1rem; margin-block: 1rem; }
 dialog dt { font-weight: 600; } dialog dd { margin: 0; overflow-wrap: anywhere; }
 dialog details { margin-block: 0.75rem; } dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; }

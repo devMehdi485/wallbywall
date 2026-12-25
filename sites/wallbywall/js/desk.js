@@ -3,7 +3,7 @@
 import { DEMO_MESSAGES, DEMO_PROJECT } from "../lib/core/demo.js";
 import { chalkCode, checkSentence, checkTitle, replyMessage, VERDICT_TEXT } from "../lib/core/explain.js";
 import { cleanLines, formatPhone, normalizePhone, parseMessage } from "../lib/core/message-parser.js";
-import { ITEMS } from "../lib/core/method.js";
+import { ITEMS, namesOf } from "../lib/core/method.js";
 import { estimate, remainingNeeds } from "../lib/core/quantities.js";
 import { verifyReport } from "../lib/core/signature.js";
 import { decide } from "../lib/core/verdict.js";
@@ -317,6 +317,7 @@ export class Desk extends EventTarget {
         transfers: this.project.transfers.map(({ date, amount, blocks }) => ({ date, amountXof: amount, blocks })),
       },
       request: this.request.lines,
+      names: namesOf(["block15", "cement45", "rebar10", ...this.request.lines.map((line) => line.item)]),
       statedTotalXof: this.request.statedTotal,
       visit: this.visit ? { date: this.visit.date, wallM2: this.visit.builtM2, signatureVerified: this.visit.verified, stock: this.visit.stock } : null,
       stores: this.stores.map((store) => {
@@ -339,7 +340,8 @@ export class Desk extends EventTarget {
   }
 
   estimate(input) {
-    return { ...input, need: estimate({ wallM2: input.wallM2, beamM3: input.ringBeamM3 || 0 }), unit: "whole pieces, bags or m³: low, typical, high", method: this.pageUrl("method.json") };
+    const need = estimate({ wallM2: input.wallM2, beamM3: input.ringBeamM3 || 0 });
+    return { ...input, need, names: namesOf(Object.keys(need)), unit: "low, typical and high value of each", method: this.pageUrl("method.json") };
   }
 
   // ---- the log -----------------------------------------------------------------------
