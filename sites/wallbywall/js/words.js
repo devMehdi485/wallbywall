@@ -126,6 +126,6 @@ export const WORDS = {
   chat_intro: { fr: "Il lit cette page, interroge les autres sites avec votre accord et explique la réponse. Le calcul reste fait par le site, pas par l'IA.", en: "It reads this page, asks the other sites when you agree, and explains the answer. The site does the maths, not the AI." },
   chat_note: { fr: "Vos messages et les données de cette page vont au fournisseur d'IA que vous choisissez. Vous confirmez tout ce qui ne peut pas être annulé.", en: "Your messages and this page's data go to the AI provider you choose. You confirm anything that cannot be undone." },
   foot_1: { fr: "Une estimation, pas un plan. Les coefficients attendent la relecture d'un ingénieur civil.", en: "An estimate, not a plan. The coefficients still need a civil engineer's review." },
-  foot_2: { fr: "Le prix plafond du ciment vient de l'arrêté burkinabè du 13 décembre 2024, confirmé le 11 juin 2026.", en: "The cement ceiling price comes from Burkina Faso's decree of 13 December 2024, confirmed on 11 June 2026." },
+  foot_2: { fr: "Le prix plafond du ciment vient de l'arrêté burkinabè du 13 décembre 2024, inchangé en juin 2026 selon la presse.", en: "The cement ceiling price comes from Burkina Faso's order of 13 December 2024, unchanged in June 2026 according to the press." },
   foot_code: { fr: "Code ouvert, licence Apache 2.0", en: "Open source, Apache 2.0 licence" },
 };

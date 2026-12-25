@@ -37,7 +37,7 @@ function show(lang) {
   caps.textContent = lang === "fr"
     ? `Le ciment a un prix plafond officiel au Burkina Faso : ${formatXof(perBag.cement45, lang)} le sac de CPA 45 et ${formatXof(perBag.cement35, lang)} le sac de CPJ 35 (${formatNumber(METHOD.bagKg, lang)} kg). `
     : `Cement has an official ceiling price in Burkina Faso: ${formatXof(perBag.cement45, lang)} for a ${METHOD.bagKg} kg bag of CPA 45 and ${formatXof(perBag.cement35, lang)} for CPJ 35. `;
-  caps.append(el("a", lang === "fr" ? "Communiqué du 11 juin 2026" : "Notice of 11 June 2026", "", { href: PRICE_CAPS.source, rel: "noopener" }));
+  caps.append(el("a", lang === "fr" ? "Article de presse, juin 2026" : "Press article, June 2026", "", { href: PRICE_CAPS.source, rel: "noopener" }));
 }
 
 document.getElementById("lang").replaceWith(langSwitch(pickLang(), show));
