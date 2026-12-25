@@ -52,7 +52,10 @@ test("what the agents read holds no phone number", async () => {
   await own.askEveryone();
   const text = JSON.stringify(own.summary());
   assert.doesNotMatch(text, /00 00 00 0[19]|0000000[19]/);
-  assert.match(text, /number ending 09/);
+  assert.match(text, /number ending 09/i);
+  const { say } = own.summary().verdict;
+  assert.match(say.fr, /^\*\*Demandez d'abord\.\*\*[\s\S]*610 au maximum/);
+  assert.match(say.en, /^\*\*Ask first\.\*\*[\s\S]*number ending 09/i);
 });
 
 test("a decision needs the current version, and lines are only added", async () => {

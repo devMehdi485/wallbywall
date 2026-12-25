@@ -219,7 +219,7 @@ export class App {
     });
     if (!desk.visit) legend.push(el("li", App.t("l_unseen")));
     $("legend").replaceChildren(...legend);
-    $("picture").setAttribute("aria-label", parts.map((id) => `${n(picture[id])} ${App.t(label(id))}`).join(", "));
+    $("yard").setAttribute("aria-label", parts.map((id) => `${n(picture[id])} ${App.t(label(id))}`).join(", "));
     $("plan-total").textContent = `${n(wallArea(desk.project.plan))} m² ${App.t("walls_total")} ${n(picture.total)} ${App.t("blocks")}.`;
   };
 

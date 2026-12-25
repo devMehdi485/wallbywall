@@ -34,7 +34,7 @@ export function el(tag, text = "", className = "", attributes = {}) {
 export function langSwitch(current, onChange) {
   const group = el("div", "", "lang", { role: "group", "aria-label": "Langue / Language" });
   for (const lang of ["fr", "en"]) {
-    const button = el("button", lang.toUpperCase(), "", { type: "button", lang, "aria-pressed": String(lang === current), "aria-label": lang === "fr" ? "Français" : "English" });
+    const button = el("button", lang.toUpperCase(), "", { type: "button", lang, "aria-pressed": String(lang === current), "aria-label": lang === "fr" ? "FR, français" : "EN, English" });
     button.addEventListener("click", () => {
       for (const other of group.children) other.setAttribute("aria-pressed", String(other === button));
       saveLang(lang);

@@ -2,14 +2,24 @@
 
 Each site needs its own https address. One folder per site, on any static host.
 
-## Cloudflare Pages
+## From GitHub, with nothing to install
 
-1. Choose five free names and write them in `config/origins.json`, under `production`.
-2. Sign in once: `npx wrangler login`.
-3. Run `npm run deploy`. It builds the five sites, creates the projects and uploads them.
-4. Run the official check on the live sites: `npm run conformance production`.
+1. Create a free Cloudflare account.
+2. In **My Profile → API Tokens**, create a custom token with the permission **Account, Cloudflare Pages, Edit**.
+3. In this repository on GitHub, open **Settings → Secrets and variables → Actions** and add it as `CLOUDFLARE_API_TOKEN`. If the token can see several accounts, also add `CLOUDFLARE_ACCOUNT_ID`.
+4. In **Actions → publish**, choose **Run workflow**.
 
-If Cloudflare says that a name is taken, change it in `config/origins.json` and run the command again. Every site must be rebuilt when an address changes, because the sites name each other.
+It builds and tests the sites, creates five projects, uploads them, and runs the official check on the live addresses.
+
+## From a terminal
+
+```shell
+npx wrangler login
+npm run deploy
+npm run conformance production
+```
+
+If a name is already taken, Cloudflare gives another address. The script then updates `config/origins.json`: commit that change. The names are at the top of `scripts/deploy.mjs`.
 
 ## Another host
 

@@ -16,7 +16,7 @@ const copy = (value) => structuredClone(value);
 const emptyRequest = () => parseMessage("");
 
 /** Show only the end of a phone number, for text that goes to a model. */
-export const maskPhone = (phone) => `number ending ${normalizePhone(phone).slice(-2)}`;
+export const maskPhone = (phone, lang = "en") => `${lang === "fr" ? "le numéro qui finit par" : "the number ending"} ${normalizePhone(phone).slice(-2)}`;
 
 export class Desk extends EventTarget {
   /**
@@ -313,7 +313,7 @@ export class Desk extends EventTarget {
       demo: this.isDemo,
       project: {
         name: this.project.name[this.lang], visitCode: this.project.code, contact: this.project.contact.name,
-        usualNumbers: this.project.contact.payees.map(maskPhone), plan: this.project.plan,
+        usualNumbers: this.project.contact.payees.map((phone) => maskPhone(phone)), plan: this.project.plan,
         transfers: this.project.transfers.map(({ date, amount, blocks }) => ({ date, amountXof: amount, blocks })),
       },
       request: this.request.lines,
@@ -325,18 +325,26 @@ export class Desk extends EventTarget {
         return { name: check?.name || store.name, url: new URL("./", store.url).href, status: check?.status || "not asked yet", findings: (check?.findings || []).map((f) => f.rule), prices: this.quotes[store.id]?.lines || [] };
       }),
       remaining: { wallLeftM2: result.remaining.leftM2, need: Object.fromEntries(["block15", "cement45", "rebar10"].map((id) => [id, remainingNeeds(this.project.plan, { builtM2: this.visit?.builtM2 || 0, stock: this.visit?.stock || {} }).forItem(id)])) },
-      verdict: { decision: result.decision, title: VERDICT_TEXT[result.decision][lang][0], checks: result.checks.map((c) => ({ title: checkTitle(c, lang), status: c.status, text: this.safeText(checkSentence(c, lang)) })), amounts: result.amounts },
+      verdict: { decision: result.decision, say: { en: this.sayVerdict(result, "en"), fr: this.sayVerdict(result, "fr") }, checks: result.checks.map((c) => ({ title: checkTitle(c, lang), status: c.status, text: this.safeText(checkSentence(c, lang)) })), amounts: result.amounts },
       decisionsRecorded: this.decisions.length,
       pages: { method: this.pageUrl("method.html"), engineer: new URL("./", this.config.engineer.url).href },
     };
+  }
+
+  /** The answer in words, written by code: the assistant repeats it, so it cannot drift from the figures. */
+  sayVerdict(result, lang) {
+    const [title, text] = VERDICT_TEXT[result.decision][lang];
+    const open = result.checks.filter((c) => c.status === "ask" || c.status === "wait");
+    return [`**${title}.** ${text}`, ...open.map((c) => `- **${checkTitle(c, lang)}.** ${this.safeText(checkSentence(c, lang), lang)}`)].join("\n");
   }
 
   pageUrl(file) {
     return this.config.origin ? `${this.config.origin}/${file}` : file;
   }
 
-  safeText(text) {
-    return this.request.phones.reduce((out, phone) => out.replaceAll(formatPhone(phone), maskPhone(phone)), text);
+  safeText(text, lang = "en") {
+    const masked = this.request.phones.reduce((out, phone) => out.replaceAll(formatPhone(phone), maskPhone(phone, lang)), text);
+    return masked.replace(/^t|^l/, (letter) => letter.toUpperCase());
   }
 
   estimate(input) {
