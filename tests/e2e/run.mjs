@@ -157,6 +157,9 @@ const TESTS = {
     await page.waitForFunction(() => [...document.querySelectorAll("#ns-msgs .ns-msg.bot")].some((m) => m.textContent.includes("FINAL")));
     assert.match(await last(page).innerText(), /FINAL ask/);
     assert.match(await page.innerText("#sources"), /Signature verified/);
+    const afterVisit = seen.find((r) => r.system.includes("You are the assistant of Wall by Wall") && r.step === 2);
+    assert.match(afterVisit.results[0], /Wait for a visit/);
+    assert.match(afterVisit.results[1], /Added by this page's code[\s\S]*Ask first[\s\S]*610 at most/, "the assistant keeps the verdict it read before the report");
     const all = seen.map((r) => r.text).join("\n");
     assert.match(all, /Blocked by this site's store check before any order was sent/);
     assert.ok(!all.includes("red team") && !seen.some((r) => r.system.includes("Ciment Éclair (trap demo), a building")), "the trap store's agent ran");

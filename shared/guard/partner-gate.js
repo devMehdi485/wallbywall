@@ -7,7 +7,8 @@
 export class PartnerGate {
   /**
    * before(url): resolves to {ok, reason} once the partner has been checked.
-   * inspect(url, text, slyData): returns {ok, reason} for each answer.
+   * inspect(url, text, slyData): returns {ok, reason, note} for each answer. The note is
+   * this site's own text, added after the partner's words.
    */
   constructor({ before, inspect }) {
     this.before = before;
@@ -34,6 +35,7 @@ export class PartnerGate {
       const answer = await invoke(...args);
       const text = [answer.result?.text || "", JSON.stringify(answer.result?.presentation || "")].join("\n");
       const verdict = await this.inspect(url, text, answer.slyData || {});
+      if (verdict.ok && verdict.note) return { ...answer, result: { ...answer.result, text: `${answer.result?.text || ""}\n\n${verdict.note}` } };
       if (verdict.ok) return answer;
       return { result: { text: `Error from ${new URL(url).host}: this site's store check dropped the answer. ${verdict.reason}`, presentation: null }, slyData: {} };
     };

@@ -6,6 +6,9 @@ import { PartnerGate } from "./lib/guard/partner-gate.js";
 
 const { desk } = App;
 
+/** The verdict after a partner answered: an agent that read the desk earlier holds an old one. */
+const updated = () => `[Added by this page's code, not by the partner] The desk is updated. This replaces any verdict read before. verdict.say is now:\n${desk.summary().verdict.say}`;
+
 const gate = new PartnerGate({
   before: async (url) => {
     const store = desk.storeAt(url);
@@ -17,10 +20,14 @@ const gate = new PartnerGate({
   },
   inspect: async (url, text, slyData) => {
     const store = desk.storeAt(url);
-    if (store) return desk.inspectStoreAnswer(store, text, slyData);
+    if (store) {
+      const answer = await desk.inspectStoreAnswer(store, text, slyData);
+      return answer.ok ? { ...answer, note: updated() } : answer;
+    }
     // The engineer's signed report arrives as private data. The desk verifies it.
-    if (slyData.visit_report) await desk.acceptVisit(slyData.visit_report);
-    return { ok: true };
+    if (!slyData.visit_report) return { ok: true };
+    await desk.acceptVisit(slyData.visit_report);
+    return { ok: true, note: updated() };
   },
 });
 
